@@ -134,10 +134,10 @@ export function ImpactSpiderAndDiseaseMatrix({
   const axesMen = computeHealthDimensions(menPts);
   const axesWomen = computeHealthDimensions(womenPts);
 
-  // Generous Radar SVG Geometry so full criterion names and large percentages NEVER overlap the diagram
-  const cx = 360;
-  const cy = 245;
-  const maxR = 124;
+  // Generous Radar SVG Geometry optimized for both 360px mobile phones and 1440px desktop
+  const cx = 270;
+  const cy = 240;
+  const maxR = 114;
   const numAxes = 6;
 
   const getPoint = (axisIdx: number, pct: number) => {
@@ -268,15 +268,15 @@ export function ImpactSpiderAndDiseaseMatrix({
   return (
     <section
       id="panorama-y-detecciones"
-      className="relative py-20 px-6 sm:px-10 lg:px-16 max-w-[1440px] mx-auto"
+      className="relative py-12 sm:py-20 px-4 sm:px-10 lg:px-16 max-w-[1440px] mx-auto"
     >
       {/* Clear Human Section Heading */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-3 sm:gap-4">
         <div>
-          <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#1832C7] font-semibold mb-2">
+          <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#1832C7] font-semibold mb-1.5 sm:mb-2">
             02 · RESULTADOS PRINCIPALES DE SALUD
           </p>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#060911]">
+          <h2 className="text-2xl sm:text-5xl font-semibold tracking-tight text-[#060911]">
             Panorama de salud y nuevos casos detectados
           </h2>
         </div>
@@ -288,11 +288,11 @@ export function ImpactSpiderAndDiseaseMatrix({
       </div>
 
       {/* 2-COLUMN ULTRAHUMAN LIGHT BENTO GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-8 sm:mb-10">
         {/* LEFT 6 COLS: COMMUNITY HEALTH FOOTPRINT (6-Axis Interactive Comparison) */}
         <motion.div
           whileHover={{ y: -3 }}
-          className="lg:col-span-6 rounded-[32px] bg-white border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_50px_rgba(6,9,17,0.05)]"
+          className="lg:col-span-6 rounded-[26px] sm:rounded-[32px] bg-white border border-slate-200/90 p-5 sm:p-8 flex flex-col justify-between shadow-[0_16px_50px_rgba(6,9,17,0.05)]"
         >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -365,9 +365,9 @@ export function ImpactSpiderAndDiseaseMatrix({
           </div>
 
           {/* Animated SVG Multi-Axis Comparison Chart with Full Criterion Names & Enlarged Non-Overlapping Percentages */}
-          <div className="relative w-full flex items-center justify-center my-4">
+          <div className="relative w-full flex items-center justify-center my-2 sm:my-4">
             <svg
-              viewBox="0 0 720 490"
+              viewBox="0 0 540 480"
               className="w-full h-auto overflow-visible"
             >
               {/* Concentric Hexagonal Rings (20%, 40%, 60%, 80%, 100%) */}
@@ -381,7 +381,7 @@ export function ImpactSpiderAndDiseaseMatrix({
                     strokeDasharray={level === 60 ? "3 3" : undefined}
                   />
                   <text
-                    x={cx + 6}
+                    x={cx + 5}
                     y={cy - (level / 100) * maxR + 11}
                     fill="#94A3B8"
                     fontSize="10"
@@ -479,20 +479,57 @@ export function ImpactSpiderAndDiseaseMatrix({
                 </motion.g>
               )}
 
-              {/* External Callout Badges: Complete Criterion Name + Large Percentage Outside Diagram */}
+              {/* External Callout Badges: Complete 2-Line Criterion Name + Large Percentage Outside Diagram */}
               {axesGeneral.map((ax, i) => {
-                // Position labels well outside the 100% ring so there is ZERO overlap with the polygon
                 const posMap: {
                   x: number;
                   y: number;
                   anchor: "middle" | "start" | "end";
+                  line1: string;
+                  line2: string;
                 }[] = [
-                  { x: cx, y: cy - maxR - 46, anchor: "middle" }, // Top (0)
-                  { x: cx + maxR + 28, y: cy - maxR * 0.52, anchor: "start" }, // Top-Right (1)
-                  { x: cx + maxR + 28, y: cy + maxR * 0.52, anchor: "start" }, // Bottom-Right (2)
-                  { x: cx, y: cy + maxR + 52, anchor: "middle" }, // Bottom (3)
-                  { x: cx - maxR - 28, y: cy + maxR * 0.52, anchor: "end" }, // Bottom-Left (4)
-                  { x: cx - maxR - 28, y: cy - maxR * 0.52, anchor: "end" }, // Top-Left (5)
+                  {
+                    x: cx,
+                    y: cy - maxR - 54,
+                    anchor: "middle",
+                    line1: "Sobrepeso u obesidad",
+                    line2: "",
+                  },
+                  {
+                    x: cx + maxR + 18,
+                    y: cy - maxR * 0.54,
+                    anchor: "start",
+                    line1: "Medida de cintura",
+                    line2: "elevada",
+                  },
+                  {
+                    x: cx + maxR + 18,
+                    y: cy + maxR * 0.48,
+                    anchor: "start",
+                    line1: "Presión arterial",
+                    line2: "alta",
+                  },
+                  {
+                    x: cx,
+                    y: cy + maxR + 48,
+                    anchor: "middle",
+                    line1: "Azúcar elevada o diabetes",
+                    line2: "",
+                  },
+                  {
+                    x: cx - maxR - 18,
+                    y: cy + maxR * 0.48,
+                    anchor: "end",
+                    line1: "Sin diagnóstico",
+                    line2: "previo",
+                  },
+                  {
+                    x: cx - maxR - 18,
+                    y: cy - maxR * 0.54,
+                    anchor: "end",
+                    line1: "2 o más condiciones",
+                    line2: "juntas",
+                  },
                 ];
                 const pos = posMap[i];
 
@@ -503,20 +540,27 @@ export function ImpactSpiderAndDiseaseMatrix({
                       y={pos.y - 6}
                       textAnchor={pos.anchor}
                       fill="#1832C7"
-                      fontSize="21"
+                      fontSize="20"
                       fontWeight="800"
                     >
                       {ax.val}%
                     </text>
                     <text
                       x={pos.x}
-                      y={pos.y + 15}
+                      y={pos.y + 13}
                       textAnchor={pos.anchor}
                       fill="#060911"
-                      fontSize="13.5"
+                      fontSize="12.5"
                       fontWeight="700"
                     >
-                      {ax.axis}
+                      <tspan x={pos.x} dy="0">
+                        {pos.line1}
+                      </tspan>
+                      {pos.line2 && (
+                        <tspan x={pos.x} dy="14">
+                          {pos.line2}
+                        </tspan>
+                      )}
                     </text>
                   </g>
                 );
@@ -550,7 +594,7 @@ export function ImpactSpiderAndDiseaseMatrix({
         {/* RIGHT 6 COLS: NEW DETECTIONS VS PRIOR DIAGNOSIS BY CONDITION */}
         <motion.div
           whileHover={{ y: -3 }}
-          className="lg:col-span-6 rounded-[32px] bg-white border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_50px_rgba(6,9,17,0.05)]"
+          className="lg:col-span-6 rounded-[26px] sm:rounded-[32px] bg-white border border-slate-200/90 p-5 sm:p-8 flex flex-col justify-between shadow-[0_16px_50px_rgba(6,9,17,0.05)]"
         >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -736,21 +780,117 @@ export function ImpactSpiderAndDiseaseMatrix({
       </div>
 
       {/* ==================================================================== */}
-      {/* CLEAR COMPARATIVE TABLE: POSITIVOS Y NEGATIVOS POR SEXO Y GENERAL    */}
+      {/* CLEAR COMPARATIVE MATRIX: MOBILE CARDS (< md) + DESKTOP TABLE (md+)  */}
       {/* ==================================================================== */}
-      <div className="rounded-[32px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-[0_16px_50px_rgba(6,9,17,0.05)] overflow-hidden">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div className="rounded-[26px] sm:rounded-[32px] bg-white border border-slate-200/90 p-5 sm:p-8 shadow-[0_16px_50px_rgba(6,9,17,0.05)] overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-[#1832C7]">
               DESGLOSE COMPLETO POR CONDICIÓN Y SEXO
             </span>
-            <h3 className="text-xl sm:text-2xl font-semibold text-[#060911] mt-1">
+            <h3 className="text-lg sm:text-2xl font-semibold text-[#060911] mt-1">
               Comparativa de casos positivos, nuevos detectados y negativos (26 personas)
             </h3>
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* MOBILE CARD STACK (< 768px): Zero horizontal scrolling needed on phones */}
+        <div className="md:hidden space-y-4">
+          {diseaseRows.map((r) => {
+            const g = r.general;
+            const m = r.men;
+            const w = r.women;
+            return (
+              <div
+                key={`mob-${r.id}`}
+                className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-4 space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+                  <div>
+                    <h4 className="text-sm font-bold text-[#060911]">
+                      {r.disease}
+                    </h4>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {r.plainDescription}
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-[#1832C7] text-white text-xs font-bold shrink-0">
+                    {g.positiveTotal}/{g.total} (
+                    {((g.positiveTotal / g.total) * 100).toFixed(1)}%)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200/70">
+                    <span className="text-[10px] text-slate-500 block">
+                      Nuevos (Jornada)
+                    </span>
+                    <strong className="text-sm text-[#1832C7]">
+                      {g.newSilent}
+                    </strong>
+                    <span className="text-[10px] text-slate-400 block">
+                      H:{m.newSilent} · M:{w.newSilent}
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200/70">
+                    <span className="text-[10px] text-slate-500 block">
+                      Medición / Previo
+                    </span>
+                    <strong className="text-sm text-[#DC2626]">
+                      {g.mixedBoth + g.priorControlled}
+                    </strong>
+                    <span className="text-[10px] text-slate-400 block">
+                      {g.priorControlled > 0
+                        ? `${g.priorControlled} previo`
+                        : `H:${m.mixedBoth} · M:${w.mixedBoth}`}
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200/70">
+                    <span className="text-[10px] text-slate-500 block">
+                      Negativos
+                    </span>
+                    <strong className="text-sm text-emerald-700">
+                      {g.negative}
+                    </strong>
+                    <span className="text-[10px] text-slate-400 block">
+                      {((g.negative / g.total) * 100).toFixed(0)}% sanos
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-1 text-xs font-semibold">
+                  <div className="rounded-xl bg-[#1832C7]/[0.06] px-3 py-2 flex items-center justify-between">
+                    <span className="text-[#1832C7]">Hombres (14):</span>
+                    <span>
+                      <strong className="text-[#1832C7]">
+                        +{m.positiveTotal}
+                      </strong>{" "}
+                      /{" "}
+                      <strong className="text-emerald-700">
+                        -{m.negative}
+                      </strong>
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-red-50 px-3 py-2 flex items-center justify-between">
+                    <span className="text-[#DC2626]">Mujeres (12):</span>
+                    <span>
+                      <strong className="text-[#DC2626]">
+                        +{w.positiveTotal}
+                      </strong>{" "}
+                      /{" "}
+                      <strong className="text-emerald-700">
+                        -{w.negative}
+                      </strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* DESKTOP TABLE (md:block) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b-2 border-slate-200 text-xs font-semibold uppercase text-slate-500">

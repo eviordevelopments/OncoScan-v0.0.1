@@ -269,15 +269,15 @@ export function ImpactQuantitativeCharts({
   return (
     <section
       id="indicadores-medidos"
-      className="relative py-20 px-6 sm:px-10 lg:px-16 max-w-[1440px] mx-auto"
+      className="relative py-12 sm:py-20 px-4 sm:px-10 lg:px-16 max-w-[1440px] mx-auto"
     >
       {/* Clear Human Heading */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-3 sm:gap-4">
         <div>
-          <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#1832C7] font-semibold mb-2">
+          <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#1832C7] font-semibold mb-1.5 sm:mb-2">
             03 · MEDICIONES FÍSICAS Y DE SANGRE EN LA JORNADA
           </p>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#060911]">
+          <h2 className="text-2xl sm:text-5xl font-semibold tracking-tight text-[#060911]">
             Niveles medidos y distribución en la comunidad
           </h2>
         </div>
@@ -290,7 +290,7 @@ export function ImpactQuantitativeCharts({
       {/* ==================================================================== */}
       {/* 1. RANGOS MÍNIMOS, PROMEDIOS Y MÁXIMOS POR INDICADOR                 */}
       {/* ==================================================================== */}
-      <div className="rounded-[32px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-[0_16px_50px_rgba(6,9,17,0.05)] mb-10">
+      <div className="rounded-[26px] sm:rounded-[32px] bg-white border border-slate-200/90 p-5 sm:p-8 shadow-[0_16px_50px_rgba(6,9,17,0.05)] mb-8 sm:mb-10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-[#1832C7]">
@@ -539,28 +539,28 @@ export function ImpactQuantitativeCharts({
       {/* ==================================================================== */}
       {/* 2. PROGRESIÓN ACUMULADA DE LA COMUNIDAD & TABLA DE NIVELES           */}
       {/* ==================================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-8 sm:mb-10">
         {/* LEFT 7 COLS: ANIMATED CUMULATIVE PROGRESS & FREQUENCY CURVE */}
-        <div className="lg:col-span-7 rounded-[32px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-[0_16px_50px_rgba(6,9,17,0.05)] flex flex-col justify-between">
+        <div className="lg:col-span-7 rounded-[26px] sm:rounded-[32px] bg-white border border-slate-200/90 p-5 sm:p-8 shadow-[0_16px_50px_rgba(6,9,17,0.05)] flex flex-col justify-between">
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 mb-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-9 h-9 rounded-xl bg-[#1832C7]/10 text-[#1832C7] flex items-center justify-center">
+                <span className="w-9 h-9 rounded-xl bg-[#1832C7]/10 text-[#1832C7] flex items-center justify-center shrink-0">
                   <TrendingUp className="w-4 h-4" />
                 </span>
-                <h3 className="text-xl font-semibold text-[#060911]">
+                <h3 className="text-lg sm:text-xl font-semibold text-[#060911]">
                   Proporción acumulada de personas por nivel
                 </h3>
               </div>
 
-              {/* Variable Selector */}
-              <div className="inline-flex flex-wrap items-center rounded-full bg-slate-100 p-1 border border-slate-200">
+              {/* Variable Selector (Touch-friendly on phones) */}
+              <div className="flex flex-wrap items-center rounded-2xl sm:rounded-full bg-slate-100 p-1 border border-slate-200 gap-1">
                 {(
                   [
                     { k: "bmi", label: "Peso / IMC" },
                     { k: "glucose", label: "Azúcar" },
-                    { k: "pas", label: "Presión Sistólica" },
-                    { k: "pad", label: "Presión Diastólica" },
+                    { k: "pas", label: "PA Sistólica" },
+                    { k: "pad", label: "PA Diastólica" },
                     { k: "waist", label: "Cintura" },
                   ] as { k: BiometricVarKey; label: string }[]
                 ).map((item) => (
@@ -568,7 +568,7 @@ export function ImpactQuantitativeCharts({
                     key={item.k}
                     type="button"
                     onClick={() => setSelectedOgiveVar(item.k)}
-                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    className={`flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer text-center ${
                       selectedOgiveVar === item.k
                         ? "bg-[#1832C7] text-white shadow-sm"
                         : "text-slate-600 hover:text-[#060911]"

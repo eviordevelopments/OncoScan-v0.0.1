@@ -92,17 +92,17 @@ export function ImpactDiagnosticGapAndQualitative({
       : 0;
 
   return (
-    <div className="space-y-24 pb-28 px-6 sm:px-10 lg:px-16 max-w-[1440px] mx-auto">
+    <div className="space-y-14 sm:space-y-24 pb-20 sm:pb-28 px-4 sm:px-10 lg:px-16 max-w-[1440px] mx-auto overflow-x-clip">
       {/* ================================================================== */}
       {/* SECCIÓN 4: CONDICIONES ACUMULADAS Y FALTA DE DIAGNÓSTICO PREVIO     */}
       {/* ================================================================== */}
-      <section id="brecha-y-hallazgos" className="relative pt-4">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-4">
+      <section id="brecha-y-hallazgos" className="relative pt-2 sm:pt-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-3 sm:gap-4">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#EF4444] font-semibold mb-2">
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#EF4444] font-semibold mb-1.5 sm:mb-2">
               04 · RIESGOS SILENCIOSOS EN LA COMUNIDAD
             </p>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#060911]">
+            <h2 className="text-2xl sm:text-5xl font-semibold tracking-tight text-[#060911]">
               Lo que las personas no sabían sobre su salud
             </h2>
           </div>
