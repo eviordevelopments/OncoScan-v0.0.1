@@ -62,7 +62,7 @@ export function CommunityImpactSection() {
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-wider">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1832C7]/25 border border-[#0052FF]/40 text-blue-300 font-bold">
               <MapPin className="w-3.5 h-3.5 text-[#EF4444]" />
-              TRACCIÓN EN CAMPO · 100% ANONIMIZADO
+              TRACCIÓN EN CAMPO
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
               <ShieldCheck className="w-3.5 h-3.5" />
