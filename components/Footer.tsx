@@ -199,13 +199,18 @@ export function Footer() {
               {/* Modal Body */}
               <div className="p-7 overflow-y-auto space-y-5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
                 <p>
-                  En cumplimiento con lo dispuesto por la{" "}
+                  En cumplimiento con los principios de la{" "}
                   <strong className="text-neutral-900">
                     Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)
                   </strong>
-                  , su Reglamento y los Lineamientos del Aviso de Privacidad vigentes en los Estados Unidos Mexicanos,{" "}
-                  <strong className="text-neutral-900">OncoScan / NeuralHack Health Technologies</strong>, con domicilio de referencia en{" "}
-                  <strong className="text-neutral-900">Irapuato, Guanajuato, México</strong>, es responsable del tratamiento, resguardo y protección de los datos personales que usted proporcione de forma voluntaria.
+                  , su Reglamento y los Lineamientos del Aviso de Privacidad vigentes en los Estados Unidos Mexicanos, se informa que{" "}
+                  <strong className="text-neutral-900">OncoScan / NeuralHack Health Technologies</strong>{" "}
+                  es una iniciativa de investigación académica y desarrollo tecnológico que{" "}
+                  <strong className="text-neutral-900">
+                    no constituye una empresa legalmente constituida ni cuenta con un domicilio fiscal constituido
+                  </strong>{" "}
+                  (ubicada únicamente como referencia geográfica en{" "}
+                  <strong className="text-neutral-900">Irapuato, Guanajuato, México</strong>), siendo responsable del resguardo y protección de los datos personales que usted proporcione de forma voluntaria.
                 </p>
 
                 <div className="space-y-1.5">
