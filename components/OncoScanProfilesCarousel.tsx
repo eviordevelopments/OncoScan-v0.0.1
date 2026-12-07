@@ -8,6 +8,7 @@ interface ProfileSlide {
   id: string;
   tabLabel: string;
   title: string;
+  focusLine?: string;
   desc: string;
   image: string;
   alt: string;
@@ -23,26 +24,47 @@ export function OncoScanProfilesCarousel() {
     {
       id: "cuidadores-pacientes",
       tabLabel: "Cuidadores y Pacientes",
-      title: "Prevención y tranquilidad desde el hogar",
-      desc: "Diseñado para pacientes y familias que buscan monitoreo molecular oportuno sin procesos hospitalarios invasivos. Permite dar seguimiento continuo a factores de riesgo y acceder a pruebas preventivas con claridad y acompañamiento humano.",
+      title: "Solicita tu estudio preventivo sin filas hospitalarias y procesos invasivos.",
+      focusLine: "Toma de muestra sencilla + App digital de seguimiento + Cero complejidad técnica.",
+      desc: "Accede a pruebas preventivas y recibe tus resultados en la app móvil de OncoScan con indicadores fáciles de entender, historial de seguimiento continuo a factores de riesgo y comorbilidades, brindando orientación médica personalizada con enfoque humano en todo momento, para cuidar tu salud y la de tu familia antes de que aparezcan síntomas.",
       image: "/profile-caregivers-patients.jpg",
       alt: "Cuidadores y pacientes revisando resultados preventivos en casa",
     },
     {
       id: "laboratorios-instituciones",
-      tabLabel: "Laboratorios e Instituciones",
+      tabLabel: "Laboratorios e Instituciones de Salud",
       title: "Despliegue clínico de alto rendimiento",
-      desc: "Infraestructura escalable para laboratorios de diagnóstico, hospitales y centros oncológicos. Automatiza el aislamiento microfluídico de ácidos nucleicos en cartuchos cerrados y se integra nativamente con sistemas hospitalarios HL7 y FHIR.",
+      focusLine: "Descentralización operativa + escalabilidad + interoperabilidad clínica sin cuellos de botella.",
+      desc: "Amplía la capacidad de análisis preventivo de tu equipo en el área oncológica sin saturar áreas centrales ni requerir infraestructura compleja. Integra un sistema listo para conectarse con la infraestructura clínica de tu institución (HL7 / FHIR).",
       image: "/profile-labs-institutions.jpg",
       alt: "Laboratorio de diagnóstico molecular e institución hospitalaria",
     },
     {
       id: "clinicos-medicos",
-      tabLabel: "Clínicos y Médicos Independientes",
+      tabLabel: "Clínicas y Médicos Independientes",
       title: "Decisiones médicas respaldadas por bio-datos",
-      desc: "Equipa a oncólogos, hematólogos y médicos especialistas con paneles cuantitativos de microARN en minutos directamente en el consultorio, acelerando la detección en estadios tempranos y el monitoreo de respuesta terapéutica.",
+      focusLine: "Modelo de arrendamiento / suscripción + herramienta de prevención en consulta.",
+      desc: "Incorpora tamizaje molecular en tu consultorio mediante un esquema flexible de arrendamiento. Obtén evaluaciones de riesgo hepático en minutos durante la consulta para detectar pacientes en etapas tempranas y dar seguimiento oportuno desde una plataforma digital integrada sin inversión inicial en equipo.",
       image: "/profile-clinicians-doctors.jpg",
       alt: "Médico especialista en consulta revisando biomarcadores moleculares",
+    },
+    {
+      id: "aseguradoras-corporativo",
+      tabLabel: "Aseguradoras y Salud Corporativa",
+      title: "Reducción de siniestralidad mediante detección oportuna.",
+      focusLine: "Reducción de siniestralidad y costos catastróficos + bienestar preventivo para colaboradores.",
+      desc: "Transforma el gasto médico reactivo en prevención inteligente. Ofrece campañas de tamizaje preventivo para pólizas de gastos médicos mayores y programas de salud empresarial, identificando riesgos oncológicos en etapas tratables donde los costos hospitalarios se reducen drásticamente.",
+      image: "/profile-insurers-corporate.jpg",
+      alt: "Directivos revisando programa de salud preventiva corporativa y pólizas de gastos médicos",
+    },
+    {
+      id: "prevencion-primaria",
+      tabLabel: "Prevención Primaria y Centros de Salud",
+      title: "Detección oportuna en el primer nivel de atención.",
+      focusLine: "Jornadas preventivas, unidades médicas rurales o periurbanas y detección oportuna sin depender de hospitales de tercer nivel.",
+      desc: "Lleva el tamizaje molecular a centros de salud comunitarios, brigadas médicas y unidades de medicina familiar sin requerir laboratorios especializados. Permite identificar poblaciones con factores de riesgo silenciosos en minutos para canalizarlos a tiempo antes de que requieran atención hospitalaria compleja o brindar un tratamiento enfocado con base en los resultados.",
+      image: "/profile-primary-care.jpg",
+      alt: "Atención primaria y jornada preventiva en centro de salud comunitario rural",
     },
   ];
 
@@ -78,7 +100,7 @@ export function OncoScanProfilesCarousel() {
           <div
             role="tablist"
             aria-label="Perfiles de usuario OncoScan"
-            className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-1 p-1.5 rounded-full bg-white/[0.05] border border-white/10"
+            className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-1.5 p-1.5 rounded-3xl bg-white/[0.05] border border-white/10 max-w-4xl"
           >
             {slides.map((slide, idx) => {
               const isActive = activeIndex === idx;
@@ -146,15 +168,20 @@ export function OncoScanProfilesCarousel() {
 
                       {/* Corner Profile Tag Pill */}
                       <div className="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-mono font-bold text-white/90 uppercase tracking-wider">
-                        0{idx + 1} // {slide.tabLabel}
+                        0{idx + 1} {slide.tabLabel}
                       </div>
                     </div>
 
                     {/* Slide Copy Below Card (.o0UDHq_cardCopy) */}
-                    <div className="flex flex-col items-start gap-3 max-w-[600px] text-left pt-1">
+                    <div className="flex flex-col items-start gap-3 max-w-[680px] text-left pt-1">
                       <h3 className="text-xl sm:text-2xl lg:text-[26px] font-normal tracking-[-0.8px] text-white leading-[1.2]">
                         {slide.title}
                       </h3>
+                      {slide.focusLine && (
+                        <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-tight text-blue-300/95 bg-blue-500/10 border border-blue-400/20 px-3 py-1 rounded-full">
+                          {slide.focusLine}
+                        </p>
+                      )}
                       <p className="text-xs sm:text-[15px] text-white/60 font-normal leading-[1.55] tracking-[-0.3px]">
                         {slide.desc}
                       </p>

@@ -153,8 +153,8 @@ export function MainBrandHero() {
                   <span className="text-[10px] text-neutral-400">Microfluidos</span>
                 </div>
                 <div className="bg-black/40 rounded-xl p-2">
-                  <span className="text-xs sm:text-sm font-bold text-[#75E65E] block">98.7%</span>
-                  <span className="text-[10px] text-neutral-400">Sensibilidad</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#75E65E] block">&lt; 1 fM</span>
+                  <span className="text-[10px] text-neutral-400">Meta LoD</span>
                 </div>
                 <div className="bg-black/40 rounded-xl p-2">
                   <span className="text-xs sm:text-sm font-bold text-cyan-400 block">8.4 ms</span>

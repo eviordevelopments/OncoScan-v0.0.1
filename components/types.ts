@@ -1,12 +1,12 @@
 export interface BiomarkerItem {
   id: string;
   name: string;
+  role: string;
   targetCancer: string;
   expressionProfile: string;
-  confidenceScore: number;
-  sensitivity: string;
+  studyPhase: string;
   detectionThreshold: string;
-  status: "Normal" | "Elevated" | "Under Review";
+  status: "Primario" | "Exploratorio";
   color: string;
 }
 

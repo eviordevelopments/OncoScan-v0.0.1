@@ -98,12 +98,12 @@ export function PartnersCarouselSection() {
   return (
     <section
       id="aliados-estrategicos"
-      aria-label="Respaldados por Patrocinadores, Aliados e Instituciones de Investigación"
+      aria-label="Ecosistema Académico, Clínico y de Validación"
       className="relative w-full py-20 sm:py-28 bg-transparent overflow-hidden select-none z-20"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-12 sm:mb-16 text-center">
         <h2 className="text-lg sm:text-2xl lg:text-3xl font-medium tracking-[-0.02em] text-neutral-800">
-          Respaldados por Patrocinadores, Aliados e Instituciones de Investigación
+          Ecosistema Académico, Clínico y de Validación
         </h2>
       </div>
 

@@ -111,12 +111,12 @@ export function ExplodedSystemsShowcase() {
   const slides = [
     {
       subheader: "Ingeniería centrada en el humano · Diseño de precisión",
-      title: "Arquitectura en vista explosionada",
-      body: "Tres subsistemas de vanguardia acoplados con tolerancia micrométrica. La integración vertical de microfluídica capilar, sensado fotónico y electrónica Edge AI reduce un laboratorio clínico completo a una arquitectura compacta y autónoma.",
+      title: "Tres etapas en un solo sistema: Ingeniería médica de precisión",
+      body: "La integración de cartuchos microfluídicos, espectrofotometría óptica y electrónica embebida condensa un proceso de laboratorio molecular en un equipo portátil y autónomo.",
       specs: [
-        { label: "01 // CAPA SUPERIOR", value: "Sistema Microfluídico Lab-on-a-Chip" },
-        { label: "02 // CAPA INTERMEDIA", value: "Matriz de Sensado Fotónico y Óptico" },
-        { label: "03 // CAPA BASE", value: "Sistema Electrónico e Inferencia Edge AI" },
+        { label: "01 CAPA SUPERIOR", value: "Sistema Microfluídico Lab-on-a-Chip" },
+        { label: "02 CAPA INTERMEDIA", value: "Matriz de Sensado Fotónico y Óptico" },
+        { label: "03 CAPA BASE", value: "Sistema Electrónico e Inferencia Edge AI" },
       ],
       opacity: s0Opacity,
       x: s0X,
@@ -124,36 +124,33 @@ export function ExplodedSystemsShowcase() {
     {
       subheader: "Arquitectura Interna · Capa 01 / 03",
       title: "Sistema microfluídico",
-      body: "Cartucho monolítico de vidrio óptico y PDMS grabado con microcanales serpentinos de mezcla laminar pasiva y cámaras de captura funcionalizadas con aptámeros y anticuerpos. Aísla exosomas y microARNs circulantes a partir de una microgota capilar sin necesidad de PCR.",
+      body: "Cartucho monolítico en PDMS con microcanales de flujo controlado y zonas funcionalizadas para capturar secuencias de microARN mediante afinidad molecular, sin preparación manual compleja.",
       specs: [
-        { label: "VOLUMEN DE MUESTRA", value: "< 50 µL de sangre capilar o plasma" },
-        { label: "RÉGIMEN DE FLUJO", value: "Capilaridad pasiva (Re < 1) libre de bombas" },
-        { label: "BIORECONOCIMIENTO", value: "Matriz multiplexada de sondas de alta afinidad" },
+        { label: "VOLUMEN DE MUESTRA", value: "50 µL de sangre venosa" },
       ],
       opacity: s1Opacity,
       x: s1X,
     },
     {
       subheader: "Arquitectura Interna · Capa 02 / 03",
-      title: "Sistema de sensado",
-      body: "Arreglo óptico de microlentes colimadoras de cuarzo acoplado a una matriz de 36 fotodetectores cuánticos CMOS y transductores electroquímicos. Convierte cada evento de hibridación molecular en señales espectrales con sensibilidad femtomolar y cero diafonía óptica.",
+      title: "Sistema de biosensado",
+      body: "Sistema de excitación y captación óptica calibrado para medir la emisión luminosa de los puntos cuánticos tras el reconocimiento molecular, dentro de una cámara de bajo ruido.",
       specs: [
-        { label: "MATRIZ DE DETECCIÓN", value: "36 canales fotónicos / CMOS independientes" },
-        { label: "LÍMITE DE DETECCIÓN", value: "Rango sub-femtomolar (< 10⁻¹⁵ M)" },
-        { label: "AISLAMIENTO ÓPTICO", value: "Colimación dual con rechazo de ruido > 95 dB" },
+        {
+          label: "LÍMITE DE DETECCIÓN",
+          value: "Entre 10² y 10⁴ copias/µL en etapa de prueba de concepto sin amplificación enzimática",
+        },
+        { label: "CUANTIFICACIÓN", value: "Cuantificación relativa de expresión" },
+        { label: "ANÁLISIS ESPECTRAL", value: "Diferenciación espectral de sobreexpresión circulante" },
       ],
       opacity: s2Opacity,
       x: s2X,
     },
     {
       subheader: "Arquitectura Interna · Capa 03 / 03",
-      title: "Sistema electrónico",
-      body: "Placa multicapa de alta densidad con ruteo diferencial chapado en oro, etapa analógica frontal (AFE) de ultra-bajo ruido y procesador neuronal (NPU) en silicio que ejecuta algoritmos de clasificación oncológica en 8.4 ms con cifrado por hardware AES-256.",
-      specs: [
-        { label: "PROCESAMIENTO ON-CHIP", value: "Inferencia neuronal espectral en 8.4 ms" },
-        { label: "CONVERSIÓN ANALÓGICA", value: "AFE de 24 bits con deriva térmica compensada" },
-        { label: "SEGURIDAD CLÍNICA", value: "Cifrado en silicio AES-256 · HL7 FHIR nativo" },
-      ],
+      title: "Control y análisis integrado",
+      body: "Placa electrónica PCB de bajo ruido que digitaliza la señal óptica y ejecuta algoritmos altamente fiables y precisos de clasificación molecular, con sensibilidad y especificidad clínica mayor al 98%, para generar un reporte clínico claro y seguro.",
+      specs: [],
       opacity: s3Opacity,
       x: s3X,
     },
@@ -363,21 +360,23 @@ export function ExplodedSystemsShowcase() {
                 </p>
 
                 {/* Precision Engineering Technical Telemetry Specs (Neuralink #robot style callout rows) */}
-                <div className="w-full max-w-lg border-t border-white/15 pt-4 grid grid-cols-1 gap-2.5">
-                  {sl.specs.map((spec, sIdx) => (
-                    <div
-                      key={sIdx}
-                      className="flex items-baseline justify-between gap-4 border-b border-white/[0.07] pb-2"
-                    >
-                      <span className="text-[11px] sm:text-xs font-mono tracking-[0.12em] text-neutral-400 uppercase">
-                        {spec.label}
-                      </span>
-                      <span className="text-xs sm:text-sm font-medium text-white text-right">
-                        {spec.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                {sl.specs.length > 0 && (
+                  <div className="w-full max-w-lg border-t border-white/15 pt-4 grid grid-cols-1 gap-2.5">
+                    {sl.specs.map((spec, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="flex items-baseline justify-between gap-4 border-b border-white/[0.07] pb-2"
+                      >
+                        <span className="text-[11px] sm:text-xs font-mono tracking-[0.12em] text-neutral-400 uppercase shrink-0">
+                          {spec.label}
+                        </span>
+                        <span className="text-xs sm:text-sm font-medium text-white text-right">
+                          {spec.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </motion.li>
             ))}
           </ol>

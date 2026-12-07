@@ -52,7 +52,7 @@ export function SeamlessDiagnosticExperience() {
             Una experiencia diagnóstica fluida
           </h2>
           <p className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-[20px] text-neutral-700 font-normal leading-[1.55] tracking-[-0.01em]">
-            Para transformar la detección temprana y salvar vidas, hemos diseñado una plataforma de análisis molecular que permite una lectura rápida, confiable y automatizada desde la muestra hasta el resultado clínico, priorizando la simplicidad de uso.
+            Para transformar la detección temprana brindando comodidad y tranquilidad en tu experiencia, hemos diseñado un ecosistema de detección del laboratorio a tu hogar que permite una lectura confiable, rápida y con acompañamiento especializado sin salir de casa; desde la toma de muestra hasta el resultado clínico, priorizando la simplicidad de uso.
           </p>
         </motion.div>
 

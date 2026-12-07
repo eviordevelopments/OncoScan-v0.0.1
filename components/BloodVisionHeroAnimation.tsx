@@ -151,11 +151,11 @@ export function BloodVisionHeroAnimation() {
       {/* 2. Exact Ultrahuman Blood Vision Bottom-Centered Overlay (.pkYU_W_mainContent[data-cta="none"]) */}
       <div
         data-cta="none"
-        className="absolute bottom-[123px] 2xl:bottom-[150px] left-1/2 -translate-x-1/2 w-full md:w-fit px-6 z-10 pointer-events-none text-center"
+        className="absolute bottom-[123px] 2xl:bottom-[150px] inset-x-0 mx-auto w-full max-w-5xl px-6 z-10 pointer-events-none text-center flex flex-col items-center"
       >
         {/* ._2gTduW_comingEyebrow */}
         <p className="block text-center uppercase tracking-[3px] text-[11px] font-medium text-[#cccccc] mb-4">
-          Coming to your location soon
+          DETECCIÓN TEMPRANA DE PRECISIÓN
         </p>
 
         {/* .oqvZeq_h1 */}
@@ -167,15 +167,14 @@ export function BloodVisionHeroAnimation() {
             WebkitTextFillColor: "transparent",
           }}
         >
-          Introduciendo
+          Presentamos
           <br />
           OncoScan 1
         </h2>
 
         {/* .oqvZeq_p */}
-        <p className="text-center text-[#cccccc] text-[19px] lg:text-[24px] leading-[1.1] font-normal whitespace-nowrap">
-          Decoding the Language of Blood with UltraTrace
-          <span style={{ opacity: 0.5 }}>™</span>
+        <p className="text-center text-[#cccccc] text-[18px] sm:text-[19px] lg:text-[24px] leading-[1.25] font-normal">
+          Descifrando el código genético de la sangre para brindar claridad clínica
         </p>
       </div>
     </section>

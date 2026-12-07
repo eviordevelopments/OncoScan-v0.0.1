@@ -84,6 +84,37 @@ body {
   animation: shimmerGradient 5s ease infinite;
 }
 
+/* Flowing light wave strictly inside the letter glyphs */
+@keyframes textLightWave {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+.text-light-wave {
+  background-image: linear-gradient(
+    105deg,
+    #0F172A 0%,
+    #1832C7 26%,
+    #0052FF 42%,
+    #93C5FD 48%,
+    #F0F9FF 50%,
+    #93C5FD 52%,
+    #0052FF 58%,
+    #1832C7 74%,
+    #0F172A 100%
+  );
+  background-size: 260% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: textLightWave 10s linear infinite;
+}
+
 /* Microfluidic animation flow */
 @keyframes flowAlong {
   0% {

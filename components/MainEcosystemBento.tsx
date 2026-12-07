@@ -69,7 +69,7 @@ export function MainEcosystemBento() {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-[#1832C7] shrink-0" />
-                  <span>Muestra capilar indolora de 20 µL</span>
+                  <span>Muestra capilar indolora de 20–50 µL</span>
                 </div>
               </div>
 
@@ -103,11 +103,11 @@ export function MainEcosystemBento() {
                 <span className="text-xs font-mono font-bold text-neutral-500 uppercase tracking-wider">
                   PROTOCOLO CLÍNICO ONCO-1
                 </span>
-                <span className="text-3xl font-mono font-extrabold text-black mt-1">
-                  0.984 AUC-ROC
+                <span className="text-2xl font-mono font-extrabold text-black mt-1">
+                  Pre-registro CEI
                 </span>
                 <p className="text-xs text-neutral-500 mt-2">
-                  Precisión validada en estadios tempranos I y II.
+                  Caracterización in silico y prueba de concepto microfluídica bajo Declaración de Helsinki.
                 </p>
               </div>
             </div>

@@ -10,6 +10,19 @@ export function MissionVisionSection() {
       className="relative py-24 sm:py-36 px-6 sm:px-12 lg:px-20 bg-white text-black z-20"
     >
       <div className="max-w-6xl mx-auto">
+        {/* Section Heading above Misión & Visión */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-14 sm:mb-20 max-w-4xl"
+        >
+          <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.035em] text-neutral-950 leading-[1.08]">
+            Un nuevo paradigma en la salud oncológica preventiva.
+          </h2>
+        </motion.div>
+
         {/* Top Hairline Rule (Neuralink signature divider) */}
         <div className="w-full border-t border-neutral-200" />
 
@@ -23,9 +36,9 @@ export function MissionVisionSection() {
         >
           {/* Left Column: Minimalist Light Sans Heading */}
           <div className="md:col-span-5">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.03em] text-neutral-900 leading-[1.08]">
+            <h3 className="text-4xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.03em] text-neutral-900 leading-[1.08]">
               Misión
-            </h2>
+            </h3>
           </div>
 
           {/* Right Column: Editorial Body Copy + Underlined Link */}
@@ -62,7 +75,7 @@ export function MissionVisionSection() {
           {/* Left Column on Desktop (Order 2 on mobile so heading still reads first on small screens): Editorial Body Copy */}
           <div className="order-2 md:order-1 md:col-span-7 md:pr-8 lg:pr-16 space-y-6">
             <p className="text-[15px] sm:text-base lg:text-[17px] text-neutral-800 font-normal leading-[1.65] tracking-[-0.01em]">
-              Ser la plataforma global líder en diagnóstico inteligente descentralizado, logrando que la detección oncológica temprana y la medicina preventiva sean un estándar de salud accesible, confiable y presente en millones de hogares y empresas alrededor del mundo. Consolidarnos como el principal aliado tecnológico de personas, corporativos y aseguradoras a nivel internacional, transformando radicalmente el acceso a la salud con un sistema de diagnóstico predictivo que erradique las barreras de tiempo y distancia en la lucha contra el cáncer.
+              Ser la plataforma global líder en detección inteligente descentralizada, logrando que la detección oncológica temprana y la medicina preventiva sean un estándar de salud accesible, confiable y presente en millones de hogares y empresas alrededor del mundo. Consolidarnos como el principal aliado tecnológico de personas, clínicas, hospitales, laboratorios y aseguradoras a nivel internacional, transformando radicalmente el acceso a la salud con un sistema de detección predictiva que erradique las barreras de tiempo y distancia en la lucha contra el cáncer.
             </p>
 
             <div>
@@ -80,9 +93,9 @@ export function MissionVisionSection() {
 
           {/* Right Column on Desktop (Order 1 on mobile): Minimalist Light Sans Heading */}
           <div className="order-1 md:order-2 md:col-span-5 md:text-right">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.03em] text-neutral-900 leading-[1.08]">
+            <h3 className="text-4xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.03em] text-neutral-900 leading-[1.08]">
               Visión
-            </h2>
+            </h3>
           </div>
         </motion.div>
 

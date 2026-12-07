@@ -16,21 +16,23 @@ export function TextScrub({ text, className = "", theme = "dark" }: TextScrubPro
     offset: ["start 0.9", "end 0.4"],
   });
 
-  const words = text.split(" ");
+  const words = text.trim().split(/\s+/);
 
   return (
-    <p ref={elementRef} className={`flex flex-wrap gap-x-2 gap-y-1 ${className}`}>
+    <p ref={elementRef} className={className}>
       {words.map((word, i) => {
         const start = i / words.length;
         const end = Math.min(start + 1.2 / words.length, 1);
         return (
-          <Word
-            key={i}
-            word={word}
-            progress={scrollYProgress}
-            range={[start, end]}
-            theme={theme}
-          />
+          <span key={i} className="inline">
+            <Word
+              word={word}
+              progress={scrollYProgress}
+              range={[start, end]}
+              theme={theme}
+            />
+            {i < words.length - 1 ? " " : ""}
+          </span>
         );
       })}
     </p>

@@ -1,37 +1,77 @@
 import { Header } from "@/components/Header";
-import { MainBrandHero } from "@/components/MainBrandHero";
-import { MainEcosystemBento } from "@/components/MainEcosystemBento";
-import { MainBioTelemetrySection } from "@/components/MainBioTelemetrySection";
+import { UnifiedHeroExperience } from "@/components/UnifiedHeroExperience";
+import { ProblemStatementSection } from "@/components/ProblemStatementSection";
+import { BloodVisionHeroAnimation } from "@/components/BloodVisionHeroAnimation";
+import { MissionVisionSection } from "@/components/MissionVisionSection";
+import { HardwareCloserLook } from "@/components/HardwareCloserLook";
+import { ExplodedSystemsShowcase } from "@/components/ExplodedSystemsShowcase";
+import { SeamlessDiagnosticExperience } from "@/components/SeamlessDiagnosticExperience";
+import { OncoScanProfilesCarousel } from "@/components/OncoScanProfilesCarousel";
+import { ClinicalValidation } from "@/components/ClinicalValidation";
+import { CommunityImpactSection } from "@/components/CommunityImpactSection";
+import { BusinessArchitectureSection } from "@/components/BusinessArchitectureSection";
+import { FounderGovernanceSection } from "@/components/FounderGovernanceSection";
+import { NewsSection } from "@/components/NewsSection";
 import { PartnersCarouselSection } from "@/components/PartnersCarouselSection";
 import { Footer } from "@/components/Footer";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "OncoScan — Detección Molecular de Cáncer & Microfluidos Edge AI",
+  description:
+    "Diagnóstico molecular temprano en tiempo real. Fusión de cartuchos microfluídicos, perfiles de microARN circulante e inferencia de Inteligencia Artificial perimetral en 8.4 ms.",
+};
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#FBFBFD] text-black selection:bg-cyan-500/20 selection:text-black flex flex-col">
-      {/* 
-        Single Ultrahuman Header System:
-        - High-transparency frosted glass capsule (bg-white/45 + backdrop-blur-2xl)
-        - Prominent "OncoScan" navigation pill in the header to access /oncoscan
-        - Dead-centered NeuralHack emblem linking to "/"
-      */}
       <Header />
 
-      {/* Main Ultrahuman-inspired Brand Ecosystem Landing Page */}
+      {/* Main OncoScan Experience */}
       <main className="flex-1 w-full">
-        {/* Dark Flagship Hero */}
-        <MainBrandHero />
+        {/* Unified Hero + 3D MicroRNA Experience */}
+        <UnifiedHeroExperience />
 
-        {/* Ecosystem Bento Showcase (OncoScan Flagship + miRNA Vision + NeuralCore NPU + Clinical Cloud) */}
-        <MainEcosystemBento />
+        {/* Epidemiological Reality in Mexico (INEGI, INCan, GLOBOCAN) */}
+        <ProblemStatementSection />
 
-        {/* Bio-Telemetry Rings, Clinical Evidence & Direct Portal to /oncoscan */}
-        <MainBioTelemetrySection />
+        {/* Exact Ultrahuman Blood Vision 3D Spline Hero Animation */}
+        <BloodVisionHeroAnimation />
 
-        {/* Monochromatic Background-Free Partners Carousel */}
+        {/* Neuralink-style Minimalist Mission & Vision with Alternating Sides */}
+        <MissionVisionSection />
+
+        {/* Dark Hardware Section (Neuralink N1 style closer look) */}
+        <HardwareCloserLook />
+
+        {/* Neuralink "Surgical robot" style 3-Layer Exploded Systems Architecture */}
+        <ExplodedSystemsShowcase />
+
+        {/* Neuralink "A seamless BCI experience" style Video Section */}
+        <SeamlessDiagnosticExperience />
+
+        {/* Ultrahuman "PRO beyond measure" style Profiles & Targets Carousel */}
+        <OncoScanProfilesCarousel />
+
+        {/* Clinical Evidence & Validation Benchmarks */}
+        <ClinicalValidation />
+
+        {/* Real Community Impact & Field Traction (UMAPS Loza de los Padres) */}
+        <CommunityImpactSection />
+
+        {/* Business Architecture & Competitive Advantage (Fabless, Zero-CAPEX, Edge AI) */}
+        <BusinessArchitectureSection />
+
+        {/* Founder Technical Leadership & Transparent Bioethical Governance */}
+        <FounderGovernanceSection />
+
+        {/* News, Intel Impact Award, CIMAT Research & iTRASIG Collaboration */}
+        <NewsSection />
+
+        {/* Academic, Clinical & Validation Ecosystem */}
         <PartnersCarouselSection />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

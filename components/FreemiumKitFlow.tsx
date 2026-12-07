@@ -39,7 +39,7 @@ export function FreemiumKitFlow() {
           {[
             { num: "01", title: "Portal Digital", desc: "Seguimiento gratuito de factores de riesgo." },
             { num: "02", title: "Kit a Domicilio", desc: "Cartuchos de microfluidos esterilizados." },
-            { num: "03", title: "Gota Capilar", desc: "Muestra indolora de 20 µL en segundos." },
+            { num: "03", title: "Gota Capilar", desc: "Muestra indolora de 20–50 µL en segundos." },
             { num: "04", title: "Firma Molecular", desc: "Resultado encriptado en 15 minutos." },
           ].map((st) => (
             <motion.div
@@ -89,33 +89,36 @@ export function FreemiumKitFlow() {
             </button>
           </motion.div>
 
-          {/* Card 2: B2B Hospitales */}
+          {/* Card 2: B2B Hospitales & Médicos */}
           <motion.div
             whileHover={{ y: -4 }}
             className="p-8 sm:p-12 rounded-[32px] bg-[#F5F6F8] border border-neutral-200 shadow-[0_8px_30px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:border-black transition-all duration-300"
           >
             <div>
-              <span className="text-xs font-mono font-bold text-neutral-500 tracking-wider uppercase block mb-3">
-                HOSPITALES &amp; INVERSIÓN // B2B
+              <span className="text-xs font-mono font-bold text-[#1832C7] tracking-wider uppercase block mb-3">
+                HOSPITALES, MÉDICOS &amp; INVERSIÓN // B2B
               </span>
-              <h3 className="text-3xl font-extrabold text-black mb-2">Unidad Hospitalaria</h3>
+              <h3 className="text-3xl font-extrabold text-black mb-2">Arrendamiento Clínico B2B</h3>
               <p className="text-sm text-neutral-600 mb-8 leading-relaxed">
-                Despliegue institucional para centros oncológicos y ensayos.
+                Despliegue para clínicas independientes y centros hospitalarios sin descapitalizar su flujo operativo.
               </p>
               <ul className="space-y-3.5 text-xs sm:text-sm text-neutral-800 font-mono mb-10">
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-neutral-600 shrink-0" /> Suministro institucional continuo
+                  <Check className="w-4 h-4 text-[#1832C7] shrink-0" /> Modelo de Arrendamiento Clínico (Zero-CAPEX para médicos)
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-neutral-600 shrink-0" /> Integración con HL7 / FHIR
+                  <Check className="w-4 h-4 text-[#1832C7] shrink-0" /> Manufactura fabless ISO 13485 en el Bajío (GTO/GDL)
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-neutral-600 shrink-0" /> Acceso al Data Room técnico
+                  <Check className="w-4 h-4 text-[#1832C7] shrink-0" /> Integración hospitalaria HL7 / FHIR
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Check className="w-4 h-4 text-[#1832C7] shrink-0" /> Acceso al Data Room Financiero y Técnico
                 </li>
               </ul>
             </div>
             <button className="w-full py-4 rounded-full text-xs sm:text-sm font-bold tracking-wide text-black border border-neutral-300 bg-white hover:border-black transition-colors flex items-center justify-center gap-2">
-              <span>Contactar Unidad B2B</span>
+              <span>Solicitar Arrendamiento B2B / Data Room</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </motion.div>
